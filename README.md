@@ -1,8 +1,8 @@
-# OpenClaw Skills
+# Agent Skills
 
-AI 研究助理技能集合 —— 用于论文发现、文献追踪和研究话题探索。
+通用 AI Agent 技能集合 —— 覆盖学术检索、音视频处理、文档分析、本地 Agent 工具与高管汇报 PPT 图表生成。
 
-可配合 [OpenClaw](https://github.com/openclaw-ai) Agent 或 Cursor/Claude 等 AI 编辑器使用。
+兼容 Antigravity、Claude Code、Codex、Cursor、[OpenClaw](https://github.com/openclaw-ai) 等主流 AI Agent 与编辑器。
 
 ## Skills 一览
 
@@ -113,7 +113,7 @@ python3 executive-ppt-diagrams/scripts/render_svg_to_png.py diagram.svg diagram.
 ## 目录结构
 
 ```
-openclaw-skills/
+agent-skills/
 ├── alphaxiv/
 │   ├── SKILL.md
 │   └── scripts/fetch_papers.py
@@ -155,10 +155,13 @@ cp -r citation-explorer/ ~/.cursor/skills/citation-explorer/
 # Claude Code
 cp -r citation-explorer/ ~/.claude/skills/citation-explorer/
 
+# Antigravity (全局)
+cp -r executive-ppt-diagrams/ ~/.gemini/config/skills/executive-ppt-diagrams/
+
 # OpenClaw Agent
 python3 scripts/skill_manager.py add-remote \
   --agent zhongshu --name citation_explorer \
-  --source https://raw.githubusercontent.com/KimRasak/openclaw-skills/main/citation-explorer/SKILL.md
+  --source https://raw.githubusercontent.com/KimRasak/agent-skills/main/citation-explorer/SKILL.md
 ```
 
 所有 Skill 均无需 API Key。大部分零外部依赖（仅 Python 标准库），`bilibili-video-transcriber` 需要 `yt-dlp`、`ffmpeg` 和 `faster-whisper`。
