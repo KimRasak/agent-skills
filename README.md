@@ -15,6 +15,7 @@ AI 研究助理技能集合 —— 用于论文发现、文献追踪和研究话
 | [bilibili-video-transcriber](bilibili-video-transcriber/) | 下载B站视频音频并用 Whisper 转录为文本，支持多GPU并行和说话人分离 | [Bilibili](https://www.bilibili.com/) + [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (GPU) + [pyannote.audio](https://github.com/pyannote/pyannote-audio) | 说话人分离需HF Token |
 | [douyin-video-downloader](douyin-video-downloader/) | 从抖音分享链接（含混淆文字）解析并下载无水印视频 | [Douyin](https://www.douyin.com/) | 否 |
 | [agent-session-inspector](agent-session-inspector/) | 本地 AI 编程助手（DeepSeek Harness / Codex / Antigravity）会话存储位置速查、检索与导出 | 本机 `~/.dsh` + `~/.codex` + `~/.gemini/antigravity` | 否 |
+| [executive-ppt-diagrams](executive-ppt-diagrams/) | 生成白底高管汇报 PPT 流程图与指标对比看板（Python 手写矢量 SVG + Headless Chrome 2× 4K PNG 渲染） | 本机 Chrome + `ffmpeg` | 否 |
 
 ## 快速使用
 
@@ -102,6 +103,13 @@ python3 agent-session-inspector/scripts/inspect_sessions.py show <session-id-pre
 python3 agent-session-inspector/scripts/inspect_sessions.py search "关键词" --user-only
 ```
 
+### executive-ppt-diagrams — 高管汇报 PPT 流程图 & 指标看板
+
+```bash
+# 将矢量 SVG 渲染为 4K Retina PNG（自动转义裸 &、XML 校验、规避 Chrome 无头截图底部折行）
+python3 executive-ppt-diagrams/scripts/render_svg_to_png.py diagram.svg diagram.png --width 1920 --height 1040 --scale 2
+```
+
 ## 目录结构
 
 ```
@@ -129,6 +137,10 @@ openclaw-skills/
 ├── agent-session-inspector/
 │   ├── SKILL.md
 │   └── scripts/inspect_sessions.py # DSH / Codex / Antigravity 会话解析与搜索
+├── executive-ppt-diagrams/
+│   ├── SKILL.md
+│   ├── scripts/render_svg_to_png.py # SVG → 4K Retina PNG 无头渲染脚本
+│   └── references/layout_patterns.md # 流程图 & 指标看板配色与网格规范
 └── README.md
 ```
 
